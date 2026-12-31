@@ -1,0 +1,12 @@
+dist/
+__pycache__/
+*.pyc
+*.idsig
+*.p12
+*.jks
+*.keystore
+*.log
+.env
+bridge/compiler/
+bridge/lib/
+bridge/play.jar

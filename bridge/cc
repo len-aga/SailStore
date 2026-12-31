@@ -1,0 +1,1 @@
+java -cp 'compiler/*:lib/*' org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -no-stdlib -no-reflect -jvm-target 11 -classpath "$(echo lib/*.jar|tr ' ' :)" Play.kt -d play.jar

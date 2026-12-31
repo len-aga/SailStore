@@ -1,0 +1,19 @@
+#!/bin/bash
+set -e
+mkdir -p lib compiler
+fetch(){ local a=$2; curl -fsSL "https://repo.maven.apache.org/maven2/${1//.//}/$a/$3/$a-$3.${4:-jar}" -o "$a-$3.${4:-jar}"; }
+cd lib
+fetch com.auroraoss gplayapi 4.0.1 aar
+unzip -op gplayapi-4.0.1.aar classes.jar >gplayapi.jar
+fetch org.jetbrains.kotlin kotlin-stdlib 2.3.21
+fetch org.jetbrains.kotlinx kotlinx-coroutines-core-jvm 1.11.0
+for a in json core;do fetch org.jetbrains.kotlinx kotlinx-serialization-$a-jvm 1.11.0;done
+fetch com.google.protobuf protobuf-javalite 4.34.1
+fetch com.squareup.okhttp3 okhttp-jvm 5.3.2
+fetch com.squareup.okio okio-jvm 3.16.4
+cd ../compiler
+fetch org.jetbrains.kotlin kotlin-compiler-embeddable 2.3.21
+fetch org.jetbrains.kotlin kotlin-script-runtime 2.3.21
+fetch org.jetbrains.kotlin kotlin-reflect 2.3.21
+fetch org.jetbrains annotations 26.0.2
+cd ../lib && sha256sum -c ../SHA256SUMS

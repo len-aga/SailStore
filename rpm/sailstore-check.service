@@ -1,0 +1,7 @@
+[Unit]
+Description=Check for Android application updates
+[Service]
+Type=oneshot
+Nice=10
+TimeoutStartSec=10min
+ExecStart=/usr/bin/python3 /usr/share/harbour-sailstore/python/preferences.py

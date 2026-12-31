@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=SailStore
+Icon=harbour-sailstore
+Exec=/usr/bin/sailfish-qml harbour-sailstore
+X-Nemo-Application-Type=generic
+
+[X-Sailjail]
+Sandboxing=Disabled
