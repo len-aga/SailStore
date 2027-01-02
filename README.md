@@ -4,15 +4,31 @@
 
 SailStore is a native Sailfish OS app for browsing, installing and updating Android apps through Android AppSupport. This is a **public preview** for ARM64 devices. It is independent of Google, F-Droid, Jolla and Aurora OSS.
 
-[Download release 0.1.0-23](https://github.com/len-aga/SailStore/releases/tag/v0.1.0-23) · [Report an issue](https://github.com/len-aga/SailStore/issues) · [GPL-3.0-or-later](LICENSE)
+[Download release 0.1.0-25](https://github.com/len-aga/SailStore/releases/tag/v0.1.0-25) · [Report an issue](https://github.com/len-aga/SailStore/issues) · [GPL-3.0-or-later](LICENSE)
 
 ## Installation
 
 1. Use Sailfish OS 5.2 on ARM64 with Android AppSupport installed and running. SailStore uses Python 3.11 or newer. The Play bridge supports Android 13 and 15 profiles.
 2. Install the [shared Java runtime RPM](https://github.com/len-aga/harbour-java-runtime/releases/tag/v25.0.5.1-1) first. It replaces the previous runtime package. Only the ARM64 RPM is required.
-3. Install `harbour-sailstore-0.1.0-23.noarch.rpm`. The app RPM is architecture-independent, but the supplied Java runtime requires ARM64. The source RPM and source archives are for developers.
-4. Open SailStore. When prompted, tap **Install helper** and confirm in Android. The bundled helper 0.3 handles installation, removal and archiving. If necessary, allow installs from this source in Android. Retry the original action after installing the helper.
+3. Install `harbour-sailstore-0.1.0-25.noarch.rpm`. The app RPM is architecture-independent, but the supplied Java runtime requires ARM64. The source RPM and source archives are for developers.
+4. Open SailStore and confirm the Sailjail permissions. When prompted, tap **Install helper** and confirm in Android. The bundled helper 0.3 handles installation, removal and archiving. If necessary, allow installs from this source in Android. Retry the original action after installing the helper.
 5. Pull down for **Settings**. English is the default. German and the system language are available. F-Droid, automatic checks and automatic archiving are opt-in.
+
+## Upgrading from 0.1.0-23 or earlier
+
+Sailjail uses new private folders. Older preferences, favorites and archived APKs stay in their original folders and are not imported automatically. Installed Android apps are unaffected. To copy your data, close SailStore and run these commands as the normal Sailfish user before the first launch. Skip this step for a fresh installation.
+
+```sh
+for base in "$HOME/.config" "$HOME/.local/share"; do
+    old="$base/harbour-sailstore"
+    new="$base/io.github.len_aga/SailStore"
+    if [ -d "$old" ]; then
+        mkdir -p "$new" && cp -an "$old/." "$new/"
+    fi
+done
+```
+
+This keeps the originals and skips files already present. Check available storage before copying large archives. Open Settings and save your automatic update preference again. Sign out and back in once to load the new user timer.
 
 ## What you can do
 
@@ -25,7 +41,7 @@ SailStore is a native Sailfish OS app for browsing, installing and updating Andr
 
 The Updates page lists apps locally. Manual checks and optional scheduled checks send included Play package names to Google Play. Exclusions persist locally. Android system packages, Play Services and the helper are omitted. Play search queries, requested Play listings and Play icon requests go to Google. Direct downloads use the unofficial GPlayAPI anonymous session with a bundled ARM64 device profile for SDK 35 or 33, plus locale and device check-in. No personal Google account is used. A matching SDK does not guarantee app compatibility. Google can change or restrict this interface.
 
-Only free base and split APKs with SHA-256 metadata are supported. Temporary downloads are checked before installation. Install or update assets/removal.apk (helper 0.3) once. The helper uses Android PackageInstaller sessions for single and split APKs and requests user confirmation for installs and removals. Android may ask you to allow this source. Files are staged in the helper's Android/media directory and hashed again as they enter the session. SailStore uses normal user privileges outside Sailjail for AppSupport commands.
+Only free base and split APKs with SHA-256 metadata are supported. Temporary downloads are checked before installation. Install or update assets/removal.apk (helper 0.3) once. The helper uses Android PackageInstaller sessions for single and split APKs and requests user confirmation for installs and removals. Android may ask you to allow this source. Files are staged in the helper's Android/media directory and hashed again as they enter the session. SailStore and its background checker run under Sailjail. A package profile grants access to the Java runtime, AppSupport commands, launcher icons and the helper’s shared media directory.
 
 Paid Play downloads and personal Google sign-in are unavailable. The anonymous API can stop working. APK hashes check file integrity. They cannot establish the origin of a file you import yourself. Only install software you trust. Android may reject downgrades and packages signed with a different key. Back up app data separately before uninstalling anything.
 
@@ -51,10 +67,10 @@ Choose version on the app page, then enter an Android version code directly or l
 
 ## Browsing (0.1.0-5)
 Installed icons come from AppSupport. Charts show Google Play rankings by category and locale. Opening a listing loads Play details, including screenshots and the description where available. Android 13 and 15 indicators compare API 33 and 35 with the listed minimum SDK. This cannot verify device, architecture or Play Services support. Paid charts are for browsing only.
-Favorites and the last 20 distinct searches are saved locally in ~/.config/harbour-sailstore/library.json. Tap the favorite button again to remove an app. Clear searches from the history page pull-down menu.
+Favorites and the last 20 distinct searches are saved locally in ~/.config/io.github.len_aga/SailStore/library.json. Tap the favorite button again to remove an app. Clear searches from the history page pull-down menu.
 
 ## Settings (0.1.0-6)
-Pull down on the main page for Settings. Select English (default), German or the system language. Automatic checks are off by default. When enabled the user timer checks after two minutes and then hourly whether 6, 12 or 24 hours have elapsed. Notifications can be disabled independently. The last automatic count is shown on the Updates button. A notification never triggers an installation.
+Pull down on the main page for Settings. Select English (default), German or the system language. Automatic checks are off by default. The user timer starts at login. When automatic checks are enabled it checks hourly whether 6, 12 or 24 hours have elapsed. Notifications can be disabled independently. The last automatic count is shown on the Updates button. A notification never triggers an installation.
 Wi-Fi only binds APK downloads and F-Droid index transfers to the active wlan interface. Automatic checks are deferred without Wi-Fi. Play metadata, images and manual Play checks can use mobile data.
 Enable F-Droid and select it under Search to load the official repository. The Java bridge verifies the v2 entry JAR against the pinned repository certificate. SailStore validates the index digest and caches a filtered catalog for 24 hours. Stable builds matching the SDK and ARM64 or universal architecture are listed. APK digests, package names and version codes are checked before installation. Confirmed installs retain their source. For an existing installation, select its update source in the app details. Exclude externally installed apps manually if you do not want them checked against Play. Historical version selection remains a Play feature.
 

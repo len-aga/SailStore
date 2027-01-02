@@ -1,6 +1,6 @@
 Name: harbour-sailstore
 Version: 0.1.0
-Release: 23
+Release: 25
 Summary: Android application catalogue for Sailfish OS
 License: GPL-3.0-or-later
 Source0: %{name}-%{version}.tar.gz
@@ -30,7 +30,12 @@ install -Dm644 %{name}.desktop %{buildroot}%{_datadir}/applications/%{name}.desk
 install -Dm644 assets/icon.png %{buildroot}%{_datadir}/icons/hicolor/172x172/apps/%{name}.png
 install -Dm644 rpm/sailstore-check.timer %{buildroot}/usr/lib/systemd/user/sailstore-check.timer
 install -Dm644 rpm/sailstore-check.service %{buildroot}/usr/lib/systemd/user/sailstore-check.service
+install -Dm644 rpm/%{name}.profile %{buildroot}/etc/sailjail/permissions/%{name}.profile
+install -d %{buildroot}/usr/lib/systemd/user/default.target.wants
+ln -s ../sailstore-check.timer %{buildroot}/usr/lib/systemd/user/default.target.wants/sailstore-check.timer
 %files
+/etc/sailjail/permissions/%{name}.profile
+/usr/lib/systemd/user/default.target.wants/sailstore-check.timer
 /usr/lib/systemd/user/sailstore-check.*
 %doc README.md THIRD_PARTY.md
 %license licenses

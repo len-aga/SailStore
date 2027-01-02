@@ -2,8 +2,10 @@
 Type=Application
 Name=SailStore
 Icon=harbour-sailstore
-Exec=/usr/bin/sailfish-qml harbour-sailstore
+Exec=/usr/bin/python3 /usr/share/harbour-sailstore/python/launcher.py %u
 X-Nemo-Application-Type=generic
 
 [X-Sailjail]
-Sandboxing=Disabled
+OrganizationName=io.github.len_aga
+ApplicationName=SailStore
+Permissions=Internet;Downloads;Documents;Notifications;

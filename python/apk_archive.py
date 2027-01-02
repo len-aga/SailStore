@@ -11,7 +11,7 @@ import catalog
 import manifest
 import preferences
 
-ROOT = Path.home()/".local/share/harbour-sailstore/archive"
+ROOT = Path.home()/".local/share/io.github.len_aga/SailStore/archive"
 
 
 def folder(key):

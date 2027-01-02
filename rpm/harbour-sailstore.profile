@@ -1,0 +1,16 @@
+private-bin appsupport-pm,apkd-launcher,curl,gdbus,python3,sailfish-qml
+whitelist /usr/share/harbour-java-runtime
+whitelist ${HOME}/.local/share/apkd-bridge/launcherIcon
+mkdir ${HOME}/android_storage/Android/media/org.lenaga.sailstore.removal
+whitelist ${HOME}/android_storage/Android/media/org.lenaga.sailstore.removal
+dbus-user.talk com.jolla.apkd
+dbus-user.talk org.nemomobile.lipstick
+dbus-user.call org.nemomobile.lipstick=org.nemomobile.compositor.privateTopmostWindowProcessId@/
+dbus-user.broadcast org.nemomobile.lipstick=org.nemomobile.compositor.privateTopmostWindowProcessIdChanged@/
+dbus-user.call com.jolla.apkd=com.jolla.apkd.getInstalledApps@/com/jolla/apkd
+dbus-user.call com.jolla.apkd=com.jolla.apkd.launchApp@/com/jolla/apkd
+dbus-user.call com.jolla.apkd=com.jolla.apkd.launchIntent@/com/jolla/apkd
+dbus-user.call com.jolla.apkd=com.jolla.apkd.launchIntentWithPidfd@/com/jolla/apkd
+dbus-user.call com.jolla.apkd=com.jolla.apkd.queryIntent@/com/jolla/apkd
+dbus-user.broadcast com.jolla.apkd=com.jolla.apkd.appInstalled@/com/jolla/apkd
+dbus-user.broadcast com.jolla.apkd=com.jolla.apkd.appUninstalled@/com/jolla/apkd

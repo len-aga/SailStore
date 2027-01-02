@@ -27,13 +27,13 @@ class Settings(unittest.TestCase):
 
     def test_schedule(self):
         p.save(dict(p.DEFAULT,automatic=True,hours=6,language="de"))
-        self.assertIn("enable",self.command.call_args.args[0])
+        self.assertTrue(p.CONFIG.with_name("automatic-enabled").exists())
         p.check()
         p.check()
         self.scan.assert_called_once_with(True,True)
         self.assertIn("Verfügbare Updates · 1",self.command.call_args.args[0])
         p.save(p.DEFAULT)
-        self.assertIn("disable",self.command.call_args.args[0])
+        self.assertFalse(p.CONFIG.with_name("automatic-enabled").exists())
 
     def test_no_notification(self):
         p.write(p.CONFIG,dict(automatic=True,notify=False))

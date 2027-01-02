@@ -9,7 +9,7 @@ import preferences
 import catalog
 import transfer
 
-CONFIG = Path.home()/".config/harbour-sailstore/updates.json"
+CONFIG = Path.home()/".config/io.github.len_aga/SailStore/updates.json"
 rows = {}
 queue = []
 phase = "idle"

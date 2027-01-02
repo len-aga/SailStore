@@ -13,7 +13,7 @@ Page {
             id: controls
             width: parent.width
             enabled: !store.saving
-            PageHeader { title: page.t("Einstellungen","Settings"); description: "SailStore 0.1.0-23" }
+            PageHeader { title: page.t("Einstellungen","Settings"); description: "SailStore 0.1.0-25" }
             Label {
                 visible: store.settingsError
                 x: Theme.horizontalPageMargin
@@ -44,13 +44,8 @@ Page {
                 width: parent.width-2*x
                 wrapMode: Text.Wrap
                 font.pixelSize: Theme.fontSizeSmall
-                text: page.t("SailStore nutzt Google Play anonym. Der Bestellverlauf öffnet sich im Browser. SailStore erhält keinen Zugriff auf dein Konto.",
-                             "SailStore uses Google Play anonymously. Order history opens in your browser. SailStore does not receive access to your account.")
-            }
-            Button {
-                anchors.horizontalCenter: parent.horizontalCenter
-                text: page.t("Bestellverlauf","Order history")
-                onClicked: Qt.openUrlExternally("https://play.google.com/store/account/orderhistory")
+                text: page.t("SailStore nutzt Google Play anonym. SailStore erhält keinen Zugriff auf dein Konto.",
+                             "SailStore uses Google Play anonymously. SailStore does not receive access to your account.")
             }
             SectionHeader { text: "Updates" }
             TextSwitch {

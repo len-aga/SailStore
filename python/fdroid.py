@@ -15,7 +15,7 @@ import catalog
 import preferences
 
 BASE = "https://f-droid.org/repo"
-CACHE = Path.home()/".cache/harbour-sailstore"
+CACHE = Path.home()/".cache/io.github.len_aga/SailStore"
 INDEX = CACHE/"fdroid.json"
 SOURCES = preferences.ROOT/"fdroid-apps.json"
 

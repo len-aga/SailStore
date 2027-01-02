@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 import time
 
-ROOT = Path.home()/".config/harbour-sailstore"
+ROOT = Path.home()/".config/io.github.len_aga/SailStore"
 CONFIG = ROOT/"preferences.json"
 LAST = ROOT/"last-check.json"
 DEFAULT = dict(language="en", automatic=False, notify=True, wifi=False, archive=False, fdroid=False, showSystem=False, hours=24)
@@ -40,11 +40,11 @@ def save(data):
         return dict(error=True, settings=old)
     try:
         write(CONFIG, {k:data[k] for k in DEFAULT})
-        if old["automatic"] != data["automatic"]:
-            subprocess.run(["systemctl","--user","daemon-reload"], check=True, timeout=15)
-            operation = "enable" if data["automatic"] else "disable"
-            subprocess.run(["systemctl","--user",operation,"--now","sailstore-check.timer"],
-                           timeout=15, check=True, capture_output=True)
+        marker = CONFIG.with_name("automatic-enabled")
+        if data["automatic"]:
+            marker.touch(mode=0o600)
+        else:
+            marker.unlink(missing_ok=True)
         return load()
     except (OSError, subprocess.SubprocessError):
         write(CONFIG, old)

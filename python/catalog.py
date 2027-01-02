@@ -220,7 +220,7 @@ def charts(category, chart, german, newest=False):
         return dict(rows=[], error=True)
 
 
-LIBRARY = Path.home()/".config/harbour-sailstore/library.json"
+LIBRARY = Path.home()/".config/io.github.len_aga/SailStore/library.json"
 
 
 def library(action="", value=None):
