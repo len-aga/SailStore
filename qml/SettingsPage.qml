@@ -5,6 +5,7 @@ Page {
     id: page
     property var store
     function t(de,en) { return store.t(de,en) }
+    onStatusChanged: if (status===PageStatus.Active) store.checkHelper()
     backNavigation: !store.saving
     SilicaFlickable {
         anchors.fill: parent
@@ -13,7 +14,7 @@ Page {
             id: controls
             width: parent.width
             enabled: !store.saving
-            PageHeader { title: page.t("Einstellungen","Settings"); description: "SailStore 0.1.0-25" }
+            PageHeader { title: page.t("Einstellungen","Settings"); description: "SailStore 0.1.0-26" }
             Label {
                 visible: store.settingsError
                 x: Theme.horizontalPageMargin
@@ -37,6 +38,32 @@ Page {
                 checked: !!store.prefs.showSystem
                 automaticCheck: false
                 onClicked: store.setPref("showSystem",!checked)
+            }
+            SectionHeader { text: page.t("Android-Hilfsapp","Android helper") }
+            Column {
+                x: Theme.horizontalPageMargin
+                width: parent.width-2*x
+                spacing: Theme.paddingMedium
+                Label {
+                    width: parent.width
+                    wrapMode: Text.Wrap
+                    font.pixelSize: Theme.fontSizeSmall
+                    text: !store.helperStatus ? page.t("Prüfe Installation …","Checking installation …")
+                        : store.helperStatus==="unknown" ? page.t("AppSupport prüfen.","Check AppSupport.")
+                        : store.helperStatus==="missing" ? page.t("Zum Installieren, Entfernen und Archivieren wird die Hilfsapp 0.3 benötigt.",
+                            "Helper 0.3 is required to install, uninstall and archive apps.")
+                        : page.t("Installiert","Installed")+(store.helperStatus==="installed" ? "" : " · "+store.helperStatus)
+                }
+                HelperButton {
+                    store: page.store
+                    visible: store.helperStatus==="missing" || store.helperStatus==="unknown"
+                }
+                Label {
+                    visible: store.helperOpenError && store.helperStatus==="missing"
+                    width: parent.width
+                    wrapMode: Text.Wrap
+                    text: page.t("Installationsdialog konnte nicht geöffnet werden.","Could not open the installer.")
+                }
             }
             SectionHeader { text: "Google Play" }
             Label {

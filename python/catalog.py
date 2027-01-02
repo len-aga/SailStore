@@ -134,6 +134,21 @@ HELPER = "org.lenaga.sailstore.removal"
 COMPONENT = HELPER+"/"+HELPER+".RemovalActivity"
 
 
+def helper_status():
+    # The backup activity was introduced in helper 0.3. Query only, never launch.
+    try:
+        output = command("/usr/bin/apkd-launcher", "-q", "-a", "android.intent.action.VIEW",
+                         "-d", "sailstore-backup:test")
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
+    component = HELPER + "/" + HELPER + ".BackupActivity"
+    for line in output.splitlines():
+        if component in line:
+            version = re.search(r"\bv([0-9]+(?:\.[0-9]+)+)\b", line)
+            return version.group(1) if version else "installed"
+    return "missing"
+
+
 def uninstall(pkg):
     if not PACKAGE.fullmatch(pkg) or pkg==HELPER:
         return "invalid"

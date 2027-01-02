@@ -93,6 +93,21 @@ ApplicationWindow {
     readonly property string currentVersion: version(currentPackage)
     readonly property bool sameVersion: !!currentVersion && currentVersion===transferInfo.version
     property bool needsHelper: false
+    property string helperStatus: ""
+    property bool helperOpenError: false
+    function checkHelper() {
+        backend.call("catalog.helper_status", [], function(status) {
+            app.helperStatus=status
+            if (app.needsHelper && status!=="unknown" && status!=="missing") {
+                app.needsHelper=false
+                app.notice=app.t("Hilfsapp installiert. Bitte erneut versuchen.",
+                                 "Helper installed. Please retry the action.")
+            }
+        })
+    }
+    function installHelper() {
+        helperOpenError=!Qt.openUrlExternally(Qt.resolvedUrl("../assets/removal.apk"))
+    }
     function beginReturn() {
         retryFocus.stop()
         returnChecks=0
@@ -171,6 +186,7 @@ ApplicationWindow {
     Timer { id: checkTimer; interval: app.removing ? 650 : 1000; onTriggered: app.checkResult() }
     onApplicationActiveChanged: if (applicationActive && initialized) {
         returnPending=false
+        if (needsHelper || helperStatus) checkHelper()
         if (prefs.automatic) backend.call("preferences.load",[],function(r){app.lastCheck=r.last})
         if (removing) attempts=4
         syncInstalled()
@@ -1030,11 +1046,17 @@ ApplicationWindow {
                         text: app.t("Abbrechen","Cancel")
                         onClicked: backend.call("transfer.cancel",[],function(){})
                     }
-                    Button {
-                        width: parent.width
+                    HelperButton {
+                        store: app
                         visible: app.needsHelper
-                        text: app.t("Hilfsapp installieren","Install helper")
-                        onClicked: Qt.openUrlExternally(Qt.resolvedUrl("../assets/removal.apk"))
+                        enabled: !app.busy
+                    }
+                    Label {
+                        visible: app.needsHelper && app.helperOpenError
+                        width: parent.width
+                        wrapMode: Text.Wrap
+                        text: app.t("Installationsdialog konnte nicht geöffnet werden.",
+                                    "Could not open the installer.")
                     }
                     Button {
                         width: parent.width

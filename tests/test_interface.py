@@ -13,6 +13,19 @@ class Interface(unittest.TestCase):
         temp = self.enterContext(tempfile.TemporaryDirectory())
         self.enterContext(patch.object(catalog, "LIBRARY", Path(temp)/"library.json"))
 
+    def test_helper_status(self):
+        component = catalog.HELPER + "/" + catalog.HELPER + ".BackupActivity"
+        with patch.object(catalog, "command") as query:
+            query.return_value = "SailStore v0.3 (" + component + ")"
+            self.assertEqual(catalog.helper_status(), "0.3")
+            self.assertIn("-q", query.call_args.args)
+            query.return_value = component
+            self.assertEqual(catalog.helper_status(), "installed")
+            query.return_value = "Can be opened with 0 apps:"
+            self.assertEqual(catalog.helper_status(), "missing")
+            query.side_effect = OSError()
+            self.assertEqual(catalog.helper_status(), "unknown")
+
     def test_history(self):
         for i in range(22):
             catalog.library("search", "App "+str(i))

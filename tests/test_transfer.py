@@ -30,6 +30,18 @@ class Transfer(unittest.TestCase):
         with self.assertRaises(ValueError):
             t.verify(self.file,self.base)
 
+    def test_private_media_directory(self):
+        from unittest.mock import patch
+        media = self.file.parent/"media"
+        media.mkdir(mode=0o700)
+        with patch.object(t, "MEDIA", media):
+            t.prepare_media()
+            self.assertEqual(media.stat().st_mode & 0o7777, 0o2770)
+            media.rmdir()
+            media.symlink_to(self.file.parent)
+            with self.assertRaises(OSError):
+                t.prepare_media()
+
     def test_android_install(self):
         from unittest.mock import patch
         t._pending=(self.tmp,"org.example",[(self.file,self.base)]*2,{})

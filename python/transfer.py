@@ -1,4 +1,6 @@
 import hashlib
+import os
+import stat
 import manifest
 import json
 from pathlib import Path
@@ -193,6 +195,21 @@ MEDIA = Path.home()/"android_storage/Android/media"/HELPER
 INSTALLER = HELPER+"/"+HELPER+".InstallActivity"
 
 
+def prepare_media():
+    # Sailjail can create the helper directory with mode 2700. AppSupport
+    # needs group access to reach the individual installation/backup jobs.
+    MEDIA.mkdir(mode=0o770, exist_ok=True)
+    if MEDIA.resolve() != MEDIA:
+        raise OSError("Unexpected helper directory")
+    fd = os.open(MEDIA, os.O_DIRECTORY | os.O_NOFOLLOW | os.O_RDONLY)
+    try:
+        info = os.fstat(fd)
+        if info.st_uid == os.geteuid() and stat.S_IMODE(info.st_mode) != 0o2770:
+            os.fchmod(fd, 0o2770)
+    finally:
+        os.close(fd)
+
+
 def clear_stage():
     global _stage
     if _stage:
@@ -224,9 +241,7 @@ def android_install(pkg):
     try:
         if INSTALLER not in command(launcher,"-q",*args):
             return "helper"
-        MEDIA.mkdir(exist_ok=True)
-        if MEDIA.resolve()!=MEDIA:
-            return "error"
+        prepare_media()
         folder = MEDIA/token
         folder.mkdir(mode=0o770)
         _stage = folder
@@ -293,9 +308,7 @@ def backup_start(pkg, german):
     try:
         if activity not in command(launcher,"-q",*args):
             return "helper"
-        MEDIA.mkdir(exist_ok=True)
-        if MEDIA.resolve()!=MEDIA:
-            return "error"
+        prepare_media()
         folder.mkdir(mode=0o770)
         folder.chmod(0o2770)
         _backup = folder, pkg, time.monotonic()+300

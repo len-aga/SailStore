@@ -1,6 +1,6 @@
 Name: harbour-sailstore
 Version: 0.1.0
-Release: 25
+Release: 26
 Summary: Android application catalogue for Sailfish OS
 License: GPL-3.0-or-later
 Source0: %{name}-%{version}.tar.gz

@@ -4,14 +4,14 @@
 
 SailStore is a native Sailfish OS app for browsing, installing and updating Android apps through Android AppSupport. It supports ARM64 devices. It is independent of Google, F-Droid, Jolla and Aurora OSS.
 
-[Download release 0.1.0-25](https://github.com/len-aga/SailStore/releases/tag/v0.1.0-25) · [Report an issue](https://github.com/len-aga/SailStore/issues) · [GPL-3.0-or-later](LICENSE)
+[Download release 0.1.0-26](https://github.com/len-aga/SailStore/releases/tag/v0.1.0-26) · [Report an issue](https://github.com/len-aga/SailStore/issues) · [GPL-3.0-or-later](LICENSE)
 
 ## Installation
 
 1. Use Sailfish OS 5.2 on ARM64 with Android AppSupport installed and running. SailStore uses Python 3.11 or newer. The Play bridge supports Android 13 and 15 profiles.
 2. Install the [shared Java runtime RPM](https://github.com/len-aga/harbour-java-runtime/releases/tag/v25.0.5.1-1) first. It replaces the previous runtime package. Only the ARM64 RPM is required.
-3. Install `harbour-sailstore-0.1.0-25.noarch.rpm`. The app RPM is architecture-independent, but the supplied Java runtime requires ARM64. The source RPM and source archives are for developers.
-4. Open SailStore and confirm the Sailjail permissions. When prompted, tap **Install helper** and confirm in Android. The bundled helper 0.3 handles installation, removal and archiving. If necessary, allow installs from this source in Android. Retry the original action after installing the helper.
+3. Install `harbour-sailstore-0.1.0-26.noarch.rpm`. The app RPM is architecture-independent, but the supplied Java runtime requires ARM64. The source RPM and source archives are for developers.
+4. Open SailStore and confirm the Sailjail permissions. Open **Settings → Android helper** to check the helper version. If needed, tap **Install helper** and confirm in Android. The bundled helper 0.3 handles installation, removal and archiving. If necessary, allow installs from this source in Android. Retry the original action after installing the helper.
 5. Pull down for **Settings**. English is the default. German and the system language are available. F-Droid, automatic checks and automatic archiving are opt-in.
 
 ## Upgrading from 0.1.0-23 or earlier
