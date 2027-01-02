@@ -2,7 +2,7 @@
 
 <img src="assets/icon.png" width="96" alt="SailStore">
 
-SailStore is a native Sailfish OS app for browsing, installing and updating Android apps through Android AppSupport. This is a **public preview** for ARM64 devices. It is independent of Google, F-Droid, Jolla and Aurora OSS.
+SailStore is a native Sailfish OS app for browsing, installing and updating Android apps through Android AppSupport. It supports ARM64 devices. It is independent of Google, F-Droid, Jolla and Aurora OSS.
 
 [Download release 0.1.0-25](https://github.com/len-aga/SailStore/releases/tag/v0.1.0-25) · [Report an issue](https://github.com/len-aga/SailStore/issues) · [GPL-3.0-or-later](LICENSE)
 
@@ -36,6 +36,16 @@ This keeps the originals and skips files already present. Check available storag
 * Update one or several apps, exclude packages and choose the update source for existing installations.
 * Archive installed versions and verified downloads. Export APKs and split APK sets or import them from a trusted source.
 * Open **APK archive → Save exporter to Downloads** to copy the included SailStore Exporter to a separate Android phone. The exporter is optional and separate from the AppSupport helper.
+
+## Screenshots
+
+| Google Play charts | Google Play search | VLC app details |
+| :---: | :---: | :---: |
+| [![Google Play charts](screenshots/01-charts.png)](screenshots/01-charts.png) | [![Google Play search](screenshots/02-search.png)](screenshots/02-search.png) | [![VLC app details](screenshots/03-vlc.png)](screenshots/03-vlc.png) |
+
+| F-Droid search | Settings | APK archive |
+| :---: | :---: | :---: |
+| [![F-Droid search](screenshots/04-fdroid.png)](screenshots/04-fdroid.png) | [![Settings](screenshots/05-settings.png)](screenshots/05-settings.png) | [![APK archive](screenshots/06-apk-archive.png)](screenshots/06-apk-archive.png) |
 
 ## Privacy and limitations
 
